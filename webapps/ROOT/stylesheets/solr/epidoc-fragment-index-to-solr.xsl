@@ -16,7 +16,7 @@
     
     <xsl:template match="/">
         <add>
-            <xsl:for-each-group select="//tei:orig[not(parent::tei:del or parent::tei:choice)] | //tei:w[@part != 'N']" group-by=".">
+            <xsl:for-each-group select="//tei:orig[not(parent::tei:del or parent::tei:choice)] [ancestor::tei:div/@type='edition']" group-by=".">
                 <doc>
                     <field name="document_type">
                         <xsl:value-of select="$subdirectory" />
